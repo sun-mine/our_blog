@@ -21,7 +21,7 @@
   --body: 'Newsreader', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
   --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
 
-  --t-masthead: clamp(3rem, 10.6vw, 8.6rem);
+  --t-masthead: clamp(2.6rem, 8.4vw, 6.6rem);
   --t-h1: clamp(2.3rem, 5.6vw, 4.4rem);
   --t-h2: clamp(1.4rem, 2.2vw, 1.85rem);
   --t-body: clamp(1.0625rem, 0.95rem + 0.35vw, 1.1875rem);
@@ -320,18 +320,17 @@ svg {
   font-size: var(--t-masthead);
   font-weight: 800;
   font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
-  line-height: var(--rhythm-tight);
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   margin: clamp(1rem, 2.5vw, 1.8rem) 0 0;
   text-wrap: balance;
 }
 
 .masthead-title em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 300;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
   color: var(--accent);
-  letter-spacing: -0.03em;
+  letter-spacing: 0.01em;
 }
 
 .masthead-title .line {
@@ -354,10 +353,9 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 2rem;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
   margin-top: clamp(1.6rem, 3vw, 2.6rem);
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--rule);
+  padding-top: 1.2rem;
   animation: rise 1s var(--ease) 0.25s both;
 }
 
@@ -370,124 +368,198 @@ svg {
   text-wrap: pretty;
 }
 
-.byline {
-  font-family: var(--mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  text-align: right;
-  line-height: 2;
+/* 刊期信息卡 */
+.issue-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 0.85rem clamp(1.4rem, 2.5vw, 2.6rem);
   margin: 0;
+  padding-left: clamp(1rem, 2.5vw, 2rem);
+  border-left: 1px solid var(--rule);
 }
 
-.byline strong {
-  display: block;
+.issue-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.issue-card dt {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.issue-card dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   color: var(--ink);
-  font-weight: 500;
+}
+
+/* 栏目条 */
+.strip {
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
   letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.strip-inner span:first-child {
+  color: var(--accent);
 }
 
 /* ---------- 5. 头条 ---------- */
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: end;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2.2rem, 4.5vw, 3.6rem);
   border-bottom: 1px solid var(--ink);
 }
 
+/* 封面：实色版块 + 敲白大字 + 网点，模拟铅印封面 */
 .cover {
   position: relative;
   display: block;
   overflow: hidden;
   isolation: isolate;
-  aspect-ratio: 4 / 3;
-  background:
-    radial-gradient(115% 95% at 12% 8%, var(--c1) 0%, transparent 62%),
-    radial-gradient(110% 110% at 92% 95%, var(--c3) 0%, transparent 58%),
-    linear-gradient(158deg, var(--c2), var(--paper) 88%);
-  border: 1px solid var(--rule);
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
+  border: 1px solid var(--ink);
 }
 
 .cover::before {
   content: '';
   position: absolute;
-  inset: 0;
-  opacity: 0.5;
-  pointer-events: none;
+  inset: 0 26% 0 0;
+  background-color: var(--c-accent, var(--accent));
+  transition: inset 0.8s var(--ease), background-color 0.5s var(--ease);
 }
 
-.cover[data-motif='rule']::before {
-  background: repeating-linear-gradient(90deg, rgba(23, 19, 14, 0.16) 0 1px, transparent 1px 30px);
+.cover[data-align='right']::before {
+  inset: 0 0 0 26%;
 }
 
-.cover[data-motif='grid']::before {
-  background-image: repeating-linear-gradient(90deg, rgba(23, 19, 14, 0.13) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(0deg, rgba(23, 19, 14, 0.13) 0 1px, transparent 1px 44px);
-  opacity: 0.55;
-}
-
-.cover[data-motif='arc']::before {
-  background: repeating-radial-gradient(circle at 22% 118%, rgba(23, 19, 14, 0.2) 0 1px, transparent 1px 24px);
-  opacity: 0.6;
-}
-
-.cover[data-motif='dots']::before {
-  background-image: radial-gradient(rgba(23, 19, 14, 0.28) 1.1px, transparent 1.3px);
-  background-size: 13px 13px;
-  opacity: 0.55;
-}
-
-.cover[data-motif='grain']::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
-  opacity: 0.18;
-  mix-blend-mode: multiply;
-}
-
-.cover .cover-no {
+.cover::after {
+  content: '';
   position: absolute;
-  left: clamp(-0.4rem, -1vw, -0.2rem);
-  bottom: clamp(-2.2rem, -3vw, -1.4rem);
+  top: 0;
+  right: 0;
+  width: 26%;
+  height: 42%;
+  background-image: radial-gradient(var(--ink) 1.3px, transparent 1.4px);
+  background-size: 9px 9px;
+  opacity: 0.26;
+  transition: opacity 0.5s var(--ease);
+}
+
+.cover[data-align='right']::after {
+  right: auto;
+  left: 0;
+}
+
+.cover-num {
+  position: absolute;
+  left: clamp(0.8rem, 2vw, 1.5rem);
+  bottom: clamp(0.5rem, 1.6vw, 1.1rem);
   font-family: var(--display);
-  font-size: clamp(6rem, 15vw, 13rem);
-  font-weight: 800;
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
-  line-height: 0.78;
-  letter-spacing: -0.06em;
-  color: color-mix(in srgb, var(--paper) 82%, transparent);
-  mix-blend-mode: overlay;
-  transition: transform 0.9s var(--ease), color 0.6s var(--ease);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  font-size: clamp(4rem, 8.6vw, 6.6rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--paper);
   pointer-events: none;
+  transition: transform 0.7s var(--ease);
 }
 
-.cover .cover-label {
+.cover[data-align='right'] .cover-num {
+  left: auto;
+  right: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.cover-label {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: clamp(0.9rem, 2vw, 1.5rem);
+  left: clamp(0.9rem, 2vw, 1.5rem);
   font-family: var(--mono);
-  font-size: var(--t-xs);
+  font-size: 0.625rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 0.3rem 0.55rem;
+  padding: 0.24rem 0.5rem;
   background: var(--paper);
-  border: 1px solid var(--ink);
   color: var(--ink);
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
 }
 
-a.cover:hover .cover-no {
-  transform: translate(6px, -6px);
-  color: color-mix(in srgb, var(--accent) 60%, transparent);
+.cover[data-align='right'] .cover-label {
+  left: auto;
+  right: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.cover-kicker {
+  position: absolute;
+  bottom: clamp(0.9rem, 2vw, 1.5rem);
+  right: clamp(0.9rem, 2vw, 1.4rem);
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.cover[data-align='right'] .cover-kicker {
+  right: auto;
+  left: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+a.cover:hover .cover-num {
+  transform: translateY(-8px);
+}
+
+a.cover:hover::before {
+  inset: 0 20% 0 0;
+}
+
+a.cover[data-align='right']:hover::before {
+  inset: 0 0 0 20%;
+}
+
+a.cover:hover::after {
+  opacity: 0.5;
+}
+
+a.cover:hover .cover-label {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .feature-body h2 {
   font-family: var(--display);
-  font-size: var(--t-h1);
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
   font-weight: 700;
   font-variation-settings: 'SOFT' 20, 'WONK' 1, 'opsz' 96;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   margin: 0.9rem 0 1.1rem;
   text-wrap: balance;
 }
@@ -682,12 +754,12 @@ a.tag:hover {
 
 .pullquote p {
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 300;
   font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 96;
   font-size: clamp(1.6rem, 4vw, 3.1rem);
-  line-height: 1.22;
-  letter-spacing: -0.025em;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   margin: 0 0 1.8rem;
   max-width: 24ch;
   color: var(--ink);
@@ -904,12 +976,15 @@ a.tag:hover {
   line-height: var(--rhythm-read);
 }
 
+.prose > * {
+  margin: 0;
+}
+
 .prose > * + * {
   margin-top: 1.35em;
 }
 
 .prose p {
-  margin: 0;
   text-wrap: pretty;
 }
 
@@ -1139,12 +1214,9 @@ a.tag:hover {
 
 .about-portrait {
   position: relative;
-  aspect-ratio: 3 / 4;
-  background:
-    radial-gradient(90% 70% at 30% 20%, #c9553c 0%, transparent 68%),
-    radial-gradient(90% 90% at 85% 88%, #2a211b 0%, transparent 62%),
-    linear-gradient(150deg, #e8d5be, #f2ede3 85%);
-  border: 1px solid var(--rule);
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
+  border: 1px solid var(--ink);
   overflow: hidden;
   isolation: isolate;
 }
@@ -1153,23 +1225,33 @@ a.tag:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(115deg, rgba(23, 19, 14, 0.12) 0 1px, transparent 1px 13px);
-  opacity: 0.5;
+  background: var(--accent);
+}
+
+.about-portrait::after {
+  content: '';
+  position: absolute;
+  top: clamp(0.9rem, 2vw, 1.4rem);
+  right: clamp(0.9rem, 2vw, 1.4rem);
+  width: clamp(56px, 8vw, 78px);
+  aspect-ratio: 1;
+  background-image: radial-gradient(var(--paper) 1.4px, transparent 1.5px);
+  background-size: 8px 8px;
+  opacity: 0.55;
 }
 
 .about-portrait .monogram {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  left: clamp(0.6rem, 2vw, 1.2rem);
+  bottom: clamp(2.4rem, 5vw, 3.2rem);
   font-family: var(--display);
   font-style: italic;
   font-weight: 300;
   font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
-  font-size: clamp(4rem, 11vw, 8rem);
-  letter-spacing: -0.06em;
-  color: color-mix(in srgb, var(--paper) 88%, transparent);
-  mix-blend-mode: overlay;
+  font-size: clamp(4rem, 10vw, 7rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--paper);
 }
 
 .about-portrait .cap {
@@ -1344,7 +1426,8 @@ a.tag:hover {
   }
 
   .feature .cover {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 3 / 2;
+    max-height: 460px;
   }
 
   .article-layout {
@@ -1440,12 +1523,14 @@ a.tag:hover {
 
   .masthead-foot {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.4rem;
   }
 
-  .byline {
-    text-align: left;
-    line-height: 1.8;
+  .issue-card {
+    border-left: 0;
+    padding-left: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
   }
 
   .index-row > a {

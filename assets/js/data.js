@@ -25,7 +25,7 @@ const POSTS = [
     date: '2026-12-15',
     tags: ['CSS', '排版'],
     minutes: 9,
-    cover: { c1: '#C9553C', c2: '#E8D5BE', c3: '#2A211B', motif: 'rule' },
+    cover: { accent: '#BE3A28', align: 'left' },
     content: `
       <p class="lede">先说一个我最近的坏习惯：打开一个页面，先看它的栅格，再看它的字号。顺序反了。栅格决定元素在哪儿，字号决定人愿不愿意读下去——后者才是生死。</p>
       <p>CSS 诞生的时候，解决的是「文字怎么落在纸上」：行距、缩进、首字下沉、脚注。后来我们把它当成了排版机的替代品，只留下 <code>display: flex</code> 和 <code>gap</code>。这没什么错，但丢掉了一些很有用的词。</p>
@@ -66,9 +66,9 @@ const POSTS = [
     date: '2026-12-08',
     tags: ['工程实践', '随笔'],
     minutes: 7,
-    cover: { c1: '#5C6B4F', c2: '#E6E0D2', c3: '#20241C', motif: 'grid' },
+    cover: { accent: '#3E5A4C', align: 'right' },
     content: `
-      <p class="lede">2019 年我在一台 1 核 1G 的云服务器上装了 WordPress。主题换了十几个，插件装了二十多个，最后因为一次 PHP 升级全线崩溃，博客关停了四个月。</p>
+      <p class="lede">七年前，我在一台 1 核 1G 的云服务器上装了 WordPress。主题换了十几个，插件装了二十多个，最后因为一次 PHP 升级全线崩溃，博客关停了四个月。</p>
       <p>现在我维护的版本是这样的：三个文件，一个仓库，推上去就完事。这不是一个技术选择，是一次算账。</p>
       <h2>账是这么算的</h2>
       <p>写一篇博客的成本，分成三段：想清楚、写下来、让它上线。绝大多数技术折腾都发生在第三段，而第三段对读者毫无价值。</p>
@@ -103,7 +103,7 @@ const POSTS = [{ slug, title, date, tags, content }];
     date: '2026-11-27',
     tags: ['设计', '排版'],
     minutes: 8,
-    cover: { c1: '#3F5C6B', c2: '#E3DCCE', c3: '#1B2429', motif: 'arc' },
+    cover: { accent: '#2F4858', align: 'left' },
     content: `
       <p class="lede">我做过一个实验：把同一个页面的字体依次换成三套，给不看设计的朋友看，问他们「这个产品靠谱吗」。答案的分布非常一致，而且跟布局完全无关。</p>
       <h2>三种腔调</h2>
@@ -135,7 +135,7 @@ const POSTS = [{ slug, title, date, tags, content }];
     date: '2026-11-16',
     tags: ['调试', '工程实践'],
     minutes: 12,
-    cover: { c1: '#8C6A3F', c2: '#E9DFCD', c3: '#241C12', motif: 'dots' },
+    cover: { accent: '#8A5A2B', align: 'right' },
     content: `
       <p class="lede">报警在凌晨三点五十响起：某个 Node 服务的内存曲线是一条完美的锯齿，四小时涨到 1.6G，然后被 OOM Killer 一刀切掉，重启，重来。</p>
       <h2>先别猜，先量</h2>
@@ -175,7 +175,7 @@ function detach(socket) {
     date: '2026-10-30',
     tags: ['随笔'],
     minutes: 6,
-    cover: { c1: '#7A4E5C', c2: '#EADFD6', c3: '#241820', motif: 'grain' },
+    cover: { accent: '#6B3F5B', align: 'left' },
     content: `
       <p class="lede">效率这个词，默认了「单位时间的产出」。它没法衡量一件事在三年后还有没有价值，而写作、设计和写代码，价值几乎全部在三年后。</p>
       <h2>通宵与五百字</h2>
@@ -199,7 +199,7 @@ function detach(socket) {
     date: '2026-10-12',
     tags: ['工程实践', '文档'],
     minutes: 7,
-    cover: { c1: '#4A5A6B', c2: '#E5DED1', c3: '#1A2027', motif: 'rule' },
+    cover: { accent: '#33302B', align: 'right' },
     content: `
       <p class="lede">文档里最有价值的部分，从来不是「这个函数做什么」，而是「为什么不那样做」。前者读代码就知道，后者只存在于某个已经离职的人脑子里。</p>
       <h2>三种会失效的知识</h2>

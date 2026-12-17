@@ -40,11 +40,12 @@ const renderHome = () => {
 
   if (featureRoot) {
     featureRoot.innerHTML = `
-      <a class="cover" href="post.html?p=${esc(hero.slug)}" data-motif="${esc(hero.cover.motif)}"
-         style="--c1:${hero.cover.c1};--c2:${hero.cover.c2};--c3:${hero.cover.c3}"
+      <a class="cover" href="post.html?p=${esc(hero.slug)}" data-align="${esc(hero.cover.align)}"
+         style="--c-accent:${esc(hero.cover.accent)}"
          aria-label="阅读头条：${esc(hero.title)}">
-        <span class="cover-no">${esc(hero.index)}</span>
         <span class="cover-label">头条</span>
+        <span class="cover-num">${esc(hero.index)}</span>
+        <span class="cover-kicker">${esc(hero.kicker)}</span>
       </a>
       <div class="feature-body">
         <p class="kicker">${esc(hero.kicker)} · 长文</p>
