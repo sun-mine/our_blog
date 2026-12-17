@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章索引 · sun-mine</title>
+  <meta name="description" content="sun-mine 的全部文章：排版、前端工程、调试与写作。按时间倒序排列，可按主题筛选。">
+  <meta name="theme-color" content="#f2ede3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317130e'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23f2ede3' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Noto+Serif+SC:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="archive">
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html">sun·mine</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="articles.html" aria-current="page">文章</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <span class="head-issue">第 06 期 · 2026 冬</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head wrap">
+      <p class="kicker">Archive · 全部文章</p>
+      <h1>文章索引</h1>
+      <p class="deck">
+        按刊出时间倒序。每篇都曾至少改过三遍——第一遍写给冲动，第二遍写给自己，
+        第三遍才敢给你看。
+      </p>
+      <div class="article-meta" style="border-top:0;padding-top:0;margin-top:1.6rem">
+        <p class="meta"><span id="archive-count">06 篇</span><span>2019 至今</span></p>
+        <p class="meta"><span>点击主题可筛选</span></p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="filters" id="filters" role="group" aria-label="按主题筛选"></div>
+    </div>
+
+    <div class="wrap" id="archive" style="padding-bottom:2rem"></div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <p class="foot-brand">sun·mine</p>
+      <div class="foot-note">纯手写 HTML / CSS / JS<br>无构建 · 无依赖 · 无追踪</div>
+      <div class="foot-meta">
+        © <span id="year">2026</span> sun-mine<br>
+        文字采用 CC BY-NC 4.0 协议
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sun-mine · 慢下来的技术笔记</title>
+  <meta name="description" content="sun-mine 的个人博客：关于排版、前端工程与写作的长文。不追热点，只写想清楚的事。">
+  <meta name="theme-color" content="#f2ede3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="sun-mine · 慢下来的技术笔记">
+  <meta property="og:description" content="关于排版、前端工程与写作的长文。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317130e'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23f2ede3' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Noto+Serif+SC:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html">sun·mine</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="articles.html">文章</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <span class="head-issue">第 06 期 · 2026 冬</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="masthead wrap">
+      <p class="kicker">私人刊物 · 自 2019 年起 · 北京</p>
+      <h1 class="masthead-title">
+        <span class="line"><span>慢下来的</span></span>
+        <span class="line"><span><em>技术笔记</em></span></span>
+      </h1>
+      <div class="masthead-foot">
+        <p class="deck">
+          这里放的是那些写完之后还想再读一遍的东西：排版如何塑造气质，代码为何在某处变慢，
+          以及一个人怎样在很快的世界里保持慢的手艺。
+        </p>
+        <p class="byline"><strong>文 / sun-mine</strong>2026 · 冬 · 第 06 期</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="feature reveal" id="feature" aria-label="本期头条"></div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Index</p>
+          <h2>本期目录</h2>
+        </div>
+        <span class="count" id="post-count">06 篇在刊</span>
+      </div>
+      <ul class="index-list" id="home-list"></ul>
+      <div style="padding-top:1.6rem;text-align:right">
+        <a class="link-arrow" href="articles.html">全部文章索引 <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Columns</p>
+          <h2>三个专栏方向</h2>
+        </div>
+        <span class="count">长期更新</span>
+      </div>
+      <div class="topics" id="topics"></div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:clamp(3rem,6vw,5rem)">
+      <div class="pullquote reveal">
+        <p>好的排版不会让人说「这个字体真好看」，只会让人一口气读完三千字还觉得轻松。</p>
+        <div class="quote-foot">
+          <span class="meta"><span>摘自第 01 篇</span><span>把 CSS 当作排版工具</span></span>
+          <a class="link-arrow" href="about.html">关于这个人和这个站 <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <p class="foot-brand">sun·mine</p>
+      <div class="foot-note">纯手写 HTML / CSS / JS<br>无构建 · 无依赖 · 无追踪</div>
+      <div class="foot-meta">
+        © <span id="year">2026</span> sun-mine<br>
+        文字采用 CC BY-NC 4.0 协议
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
